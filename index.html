@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Invoer Tabbladen</title>
+  <title>Invoer App</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,15 +17,77 @@
       color: #f8fafc;
       min-height: 100vh;
     }
-    .app {
+    .shell {
       max-width: 480px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .shell {
+        max-width: 980px;
+        grid-template-columns: 420px 1fr;
+        align-items: start;
+      }
+    }
+    .panel {
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 16px;
       padding: 16px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
+
+    /* Op telefoon (>= 768px is tablet): tablet-overzicht verbergen op telefoon */
+    .tablet-only {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .tablet-only {
+        display: block;
+      }
+      .phone-start-hero {
+        display: none;
+      }
+    }
+
+    /* Grote groene START-knop voor telefoon zonder datum/tijd-velden */
+    .phone-start-hero {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .big-green-start-btn {
+      width: 100%;
+      padding: 22px 16px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      cursor: pointer;
+    }
+    .big-green-start-btn:active {
+      transform: scale(0.98);
+    }
+    .big-green-start-btn:disabled {
+      background: #475569;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .start-meta {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
     .tab-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -45,7 +107,6 @@
       background: transparent;
       color: #94a3b8;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
     .tab-btn.active {
       background: #2563eb;
@@ -59,8 +120,8 @@
       gap: 10px;
       margin-bottom: 14px;
     }
-    h1 {
-      font-size: 1.25rem;
+    h1, h2 {
+      font-size: 1.2rem;
       margin: 0;
       color: #f8fafc;
     }
@@ -224,94 +285,189 @@
       border: 1px solid #38bdf8;
       color: #7dd3fc;
     }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      background: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #1e293b;
+      white-space: nowrap;
+    }
+    th {
+      background: #172033;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+    .dropdown-summary {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .dd-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .dd-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .dd-items {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <!-- Echte tabbalk bovenaan -->
-    <div class="tab-bar" role="tablist">
-      <button type="button" class="tab-btn active" id="tabBtnWaardering" data-tab="Waardering">
-        Waardering
-      </button>
-      <button type="button" class="tab-btn" id="tabBtnDrinken" data-tab="Drinken">
-        Drinken
-      </button>
+  <div class="shell">
+    <!-- INVOERPANEEL -->
+    <div class="panel">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtnWaardering" data-tab="Waardering">
+          Waardering
+        </button>
+        <button type="button" class="tab-btn" id="tabBtnDrinken" data-tab="Drinken">
+          Drinken
+        </button>
+      </div>
+
+      <!-- TELEFOON SNELKNOP: GROTE GROENE START-KNOP ZONDER DATUM/TIJD VELDEN -->
+      <div class="phone-start-hero">
+        <button type="button" class="big-green-start-btn" id="phoneStartBtn">START</button>
+        <div class="start-meta" id="phoneStartMeta">Tikt en slaat direct huidige tijd op rij 2 op</div>
+      </div>
+
+      <div class="header">
+        <h1 id="pageTitle">Waardering</h1>
+        <div class="badge" id="topBadge">Jaar: ----</div>
+      </div>
+
+      <!-- TAB 1: WAARDERING -->
+      <form id="waarderingForm" class="tab-panel active">
+        <div class="tablet-only">
+          <label for="jaarInput">Jaar</label>
+          <input type="number" id="jaarInput">
+        </div>
+
+        <label for="chauffeurSelect">Chauffeur</label>
+        <select id="chauffeurSelect">
+          <option value="">-- Kies chauffeur --</option>
+          <option value="__NEW__">+ Nieuwe chauffeur toevoegen...</option>
+        </select>
+
+        <div id="newChauffeurBox" class="new-option-box">
+          <label for="nieuweChauffeurInput">Nieuwe chauffeur naam</label>
+          <input type="text" id="nieuweChauffeurInput" placeholder="Typ naam...">
+        </div>
+
+        <label>J / N</label>
+        <div class="jn-group">
+          <button type="button" class="jn-btn selected-j" id="btnJ" data-val="J">J</button>
+          <button type="button" class="jn-btn" id="btnN" data-val="N">N</button>
+        </div>
+        <input type="hidden" id="jnValue" value="J">
+
+        <button type="submit" class="submit-btn" id="submitWaarderingBtn">Opslaan in Waardering</button>
+      </form>
+
+      <!-- TAB 2: DRINKEN -->
+      <form id="drinkenForm" class="tab-panel">
+        <div class="limit-card">
+          <div class="limit-top">
+            <span>Vandaag gedronken</span>
+            <span id="limitText">0 / 1000 ml</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="limit-sub">
+            <span id="remainingText">Nog over: 1000 ml</span>
+            <span>Limiet: 1 liter</span>
+          </div>
+        </div>
+
+        <label for="watSelect">Wat (soort drank)</label>
+        <select id="watSelect">
+          <option value="">-- Kies soort drank --</option>
+          <option value="__NEW__">+ Nieuwe drank toevoegen...</option>
+        </select>
+
+        <div id="newWatBox" class="new-option-box">
+          <label for="nieuwWatInput">Nieuwe soort drank</label>
+          <input type="text" id="nieuwWatInput" placeholder="Bijv. Water, Koffie, Thee...">
+        </div>
+
+        <label for="hoeveelSelect">Hoeveel (ml)</label>
+        <select id="hoeveelSelect">
+          <option value="">-- Kies ml --</option>
+          <option value="__NEW__">+ Nieuwe hoeveelheid (ml) toevoegen...</option>
+        </select>
+
+        <div id="newHoeveelBox" class="new-option-box">
+          <label for="nieuwHoeveelInput">Nieuwe hoeveelheid (ml)</label>
+          <input type="number" id="nieuwHoeveelInput" inputmode="numeric" placeholder="Bijv. 150 of 200">
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitDrinkenBtn">Opslaan in Drinken</button>
+      </form>
+
+      <button type="button" class="refresh-btn" id="refreshBtn">Verversen</button>
+      <div id="status"></div>
     </div>
 
-    <div class="header">
-      <h1 id="pageTitle">Waardering</h1>
-      <div class="badge" id="topBadge">Jaar: ----</div>
+    <!-- TABLET-OVERZICHTPANEEL (ALLEEN ZICHTBAAR OP BREDER SCHERM / TABLET) -->
+    <div class="panel tablet-only">
+      <div class="header">
+        <h2 id="tabletOverviewTitle">Laatste regels — Waardering</h2>
+        <span class="badge" id="tabletRowCount">0 regels</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="tabletTableHead">
+              <th>Jaar</th>
+              <th>Chauffeur</th>
+              <th>J/N</th>
+            </tr>
+          </thead>
+          <tbody id="tabletTableBody">
+            <tr><td colspan="3">Gegevens laden...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dropdown-summary">
+        <div class="dd-box">
+          <div class="dd-title">Chauffeur (Kol. A)</div>
+          <div class="dd-items" id="ddChauffeurs">-</div>
+        </div>
+        <div class="dd-box">
+          <div class="dd-title">Wat (Kol. B)</div>
+          <div class="dd-items" id="ddWat">-</div>
+        </div>
+        <div class="dd-box">
+          <div class="dd-title">Hoeveel ml (Kol. C)</div>
+          <div class="dd-items" id="ddHoeveel">-</div>
+        </div>
+      </div>
     </div>
-
-    <!-- TAB 1: WAARDERING -->
-    <form id="waarderingForm" class="tab-panel active">
-      <label for="jaarInput">Jaar</label>
-      <input type="number" id="jaarInput" required>
-
-      <label for="chauffeurSelect">Chauffeur</label>
-      <select id="chauffeurSelect" required>
-        <option value="">-- Kies chauffeur --</option>
-        <option value="__NEW__">+ Nieuwe chauffeur toevoegen...</option>
-      </select>
-
-      <div id="newChauffeurBox" class="new-option-box">
-        <label for="nieuweChauffeurInput">Nieuwe chauffeur naam</label>
-        <input type="text" id="nieuweChauffeurInput" placeholder="Typ naam...">
-      </div>
-
-      <label>J / N</label>
-      <div class="jn-group">
-        <button type="button" class="jn-btn selected-j" id="btnJ" data-val="J">J</button>
-        <button type="button" class="jn-btn" id="btnN" data-val="N">N</button>
-      </div>
-      <input type="hidden" id="jnValue" value="J">
-
-      <button type="submit" class="submit-btn" id="submitWaarderingBtn">Opslaan in Waardering</button>
-    </form>
-
-    <!-- TAB 2: DRINKEN -->
-    <form id="drinkenForm" class="tab-panel">
-      <div class="limit-card">
-        <div class="limit-top">
-          <span>Vandaag gedronken</span>
-          <span id="limitText">0 / 1000 ml</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div class="limit-sub">
-          <span id="remainingText">Nog over: 1000 ml</span>
-          <span>Limiet: 1 liter</span>
-        </div>
-      </div>
-
-      <label for="watSelect">Wat (soort drank)</label>
-      <select id="watSelect" required>
-        <option value="">-- Kies soort drank --</option>
-        <option value="__NEW__">+ Nieuwe drank toevoegen...</option>
-      </select>
-
-      <div id="newWatBox" class="new-option-box">
-        <label for="nieuwWatInput">Nieuwe soort drank</label>
-        <input type="text" id="nieuwWatInput" placeholder="Bijv. Water, Koffie, Thee...">
-      </div>
-
-      <label for="hoeveelSelect">Hoeveel (ml)</label>
-      <select id="hoeveelSelect" required>
-        <option value="">-- Kies ml --</option>
-        <option value="__NEW__">+ Nieuwe hoeveelheid (ml) toevoegen...</option>
-      </select>
-
-      <div id="newHoeveelBox" class="new-option-box">
-        <label for="nieuwHoeveelInput">Nieuwe hoeveelheid (ml)</label>
-        <input type="number" id="nieuwHoeveelInput" inputmode="numeric" placeholder="Bijv. 150 of 200">
-      </div>
-
-      <button type="submit" class="submit-btn" id="submitDrinkenBtn">Opslaan in Drinken</button>
-    </form>
-
-    <button type="button" class="refresh-btn" id="refreshBtn">Dropdowns & totaal verversen</button>
-    <div id="status"></div>
   </div>
 
   <script>
@@ -320,6 +476,8 @@
     const currentYear = new Date().getFullYear();
 
     let activeTab = "Waardering";
+    let recentByTab = {};
+    let dropdownCache = { chauffeurs: [], watLijst: [], hoeveelLijst: [] };
 
     const tabBtnWaardering = document.getElementById("tabBtnWaardering");
     const tabBtnDrinken = document.getElementById("tabBtnDrinken");
@@ -327,6 +485,9 @@
     const drinkenForm = document.getElementById("drinkenForm");
     const pageTitle = document.getElementById("pageTitle");
     const topBadge = document.getElementById("topBadge");
+
+    const phoneStartBtn = document.getElementById("phoneStartBtn");
+    const phoneStartMeta = document.getElementById("phoneStartMeta");
 
     const jaarInput = document.getElementById("jaarInput");
     const chauffeurSelect = document.getElementById("chauffeurSelect");
@@ -351,12 +512,54 @@
     const refreshBtn = document.getElementById("refreshBtn");
     const statusBox = document.getElementById("status");
 
+    const tabletOverviewTitle = document.getElementById("tabletOverviewTitle");
+    const tabletRowCount = document.getElementById("tabletRowCount");
+    const tabletTableHead = document.getElementById("tabletTableHead");
+    const tabletTableBody = document.getElementById("tabletTableBody");
+    const ddChauffeurs = document.getElementById("ddChauffeurs");
+    const ddWat = document.getElementById("ddWat");
+    const ddHoeveel = document.getElementById("ddHoeveel");
+
     function updateBadge() {
       if (activeTab === "Drinken") {
         topBadge.textContent = "Datum/Tijd: Auto";
       } else {
         topBadge.textContent = "Jaar: " + (jaarInput.value || currentYear);
       }
+    }
+
+    function renderTabletOverview() {
+      if (!tabletOverviewTitle) return;
+      tabletOverviewTitle.textContent = "Laatste regels — " + activeTab;
+
+      if (activeTab === "Drinken") {
+        tabletTableHead.innerHTML = "<th>Datum/Tijd</th><th>Wat</th><th>Hoeveel (ml)</th>";
+      } else {
+        tabletTableHead.innerHTML = "<th>Jaar</th><th>Chauffeur</th><th>J/N</th>";
+      }
+
+      const rows = recentByTab[activeTab] || [];
+      tabletRowCount.textContent = rows.length + " regels";
+
+      if (!rows.length) {
+        tabletTableBody.innerHTML = '<tr><td colspan="3">Nog geen regels in ' + activeTab + '.</td></tr>';
+        return;
+      }
+
+      tabletTableBody.innerHTML = rows.map(function (r) {
+        return "<tr>" +
+          "<td>" + (r[0] !== undefined ? r[0] : "") + "</td>" +
+          "<td>" + (r[1] !== undefined ? r[1] : "") + "</td>" +
+          "<td>" + (r[2] !== undefined ? r[2] : "") + "</td>" +
+        "</tr>";
+      }).join("");
+    }
+
+    function renderDropdownSummary() {
+      if (!ddChauffeurs) return;
+      ddChauffeurs.textContent = dropdownCache.chauffeurs.length ? dropdownCache.chauffeurs.join(", ") : "-";
+      ddWat.textContent = dropdownCache.watLijst.length ? dropdownCache.watLijst.join(", ") : "-";
+      ddHoeveel.textContent = dropdownCache.hoeveelLijst.length ? dropdownCache.hoeveelLijst.join(", ") : "-";
     }
 
     function switchTab(tabName) {
@@ -372,6 +575,7 @@
       pageTitle.textContent = tabName;
       statusBox.className = "";
       updateBadge();
+      renderTabletOverview();
     }
 
     function updateProgressUI(totalMl, limitMl) {
@@ -442,7 +646,7 @@
       }
     }
 
-    function ensureOptionInSelect(selectEl, newVal) {
+    function ensureOptionInSelect(selectEl, newVal, cacheKey) {
       const exists = Array.from(selectEl.options).some(
         o => o.value && o.value !== "__NEW__" && o.value.toLowerCase() === newVal.toLowerCase()
       );
@@ -452,8 +656,34 @@
         opt.textContent = newVal;
         const addOpt = selectEl.querySelector('option[value="__NEW__"]');
         selectEl.insertBefore(opt, addOpt);
+        if (cacheKey && dropdownCache[cacheKey]) {
+          dropdownCache[cacheKey].push(newVal);
+          renderDropdownSummary();
+        }
       }
       selectEl.value = newVal;
+    }
+
+    function prependRecentRow(tabName, rowArray) {
+      if (!recentByTab[tabName]) {
+        recentByTab[tabName] = [];
+      }
+      recentByTab[tabName].unshift(rowArray);
+      if (recentByTab[tabName].length > 15) {
+        recentByTab[tabName].pop();
+      }
+      if (tabName === activeTab) {
+        renderTabletOverview();
+      }
+    }
+
+    function getFormattedNow() {
+      const now = new Date();
+      const pad = function (n) { return n < 10 ? "0" + n : String(n); };
+      return {
+        short: pad(now.getDate()) + "-" + pad(now.getMonth() + 1) + "-" + now.getFullYear() + " " + pad(now.getHours()) + ":" + pad(now.getMinutes()),
+        full: pad(now.getDate()) + "-" + pad(now.getMonth() + 1) + "-" + now.getFullYear() + " " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds())
+      };
     }
 
     async function loadInitialData() {
@@ -462,13 +692,24 @@
         const res = await fetch(SCRIPT_URL, { method: "GET" });
         const data = await res.json();
         if (data.status === "success") {
-          populateDropdown(chauffeurSelect, "-- Kies chauffeur --", "+ Nieuwe chauffeur toevoegen...", data.chauffeurs || []);
-          populateDropdown(watSelect, "-- Kies soort drank --", "+ Nieuwe drank toevoegen...", data.watLijst || []);
-          populateDropdown(hoeveelSelect, "-- Kies ml --", "+ Nieuwe hoeveelheid (ml) toevoegen...", data.hoeveelLijst || []);
+          dropdownCache = {
+            chauffeurs: data.chauffeurs || [],
+            watLijst: data.watLijst || [],
+            hoeveelLijst: data.hoeveelLijst || []
+          };
+          recentByTab = data.recentByTab || {};
+
+          populateDropdown(chauffeurSelect, "-- Kies chauffeur --", "+ Nieuwe chauffeur toevoegen...", dropdownCache.chauffeurs);
+          populateDropdown(watSelect, "-- Kies soort drank --", "+ Nieuwe drank toevoegen...", dropdownCache.watLijst);
+          populateDropdown(hoeveelSelect, "-- Kies ml --", "+ Nieuwe hoeveelheid (ml) toevoegen...", dropdownCache.hoeveelLijst);
+
           toggleNewBox(chauffeurSelect, newChauffeurBox, nieuweChauffeurInput);
           toggleNewBox(watSelect, newWatBox, nieuwWatInput);
           toggleNewBox(hoeveelSelect, newHoeveelBox, nieuwHoeveelInput);
+
           updateProgressUI(data.todayTotalMl || 0, data.dailyLimitMl || DAILY_LIMIT_ML);
+          renderDropdownSummary();
+          renderTabletOverview();
           statusBox.className = "";
         } else {
           throw new Error(data.message || "Fout bij ophalen");
@@ -477,6 +718,47 @@
         showStatus("Kan data niet laden: " + err.message, "err");
       }
     }
+
+    // Grote groene START-knop voor telefoon
+    phoneStartBtn.addEventListener("click", async function () {
+      const gekozenChauffeur = chauffeurSelect.value === "__NEW__"
+        ? nieuweChauffeurInput.value.trim()
+        : chauffeurSelect.value.trim();
+
+      phoneStartBtn.disabled = true;
+      phoneStartBtn.textContent = "STARTEN...";
+      showStatus("Starttijd wordt opgeslagen...", "info");
+
+      const payload = {
+        action: "START",
+        tab: activeTab,
+        label: "START",
+        chauffeur: gekozenChauffeur
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "START mislukt");
+        }
+
+        const stamp = result.datumTijd || getFormattedNow().full;
+        phoneStartMeta.textContent = "Laatste START: " + stamp;
+        prependRecentRow(activeTab, [stamp.slice(0, 16), gekozenChauffeur || "START", "START"]);
+        showStatus("START vastgelegd op rij 2 (" + stamp + ")!", "ok");
+      } catch (err) {
+        showStatus("Fout bij START: " + err.message, "err");
+      } finally {
+        phoneStartBtn.disabled = false;
+        phoneStartBtn.textContent = "START";
+      }
+    });
 
     tabBtnWaardering.addEventListener("click", function () { switchTab("Waardering"); });
     tabBtnDrinken.addEventListener("click", function () { switchTab("Drinken"); });
@@ -511,11 +793,14 @@
       submitWaarderingBtn.textContent = "Opslaan...";
       showStatus("Bezig met opslaan...", "info");
 
+      const jaarVal = Number(jaarInput.value) || currentYear;
+      const jnVal = jnValue.value;
+
       const payload = {
         tab: "Waardering",
-        jaar: Number(jaarInput.value) || currentYear,
+        jaar: jaarVal,
         chauffeur: gekozenChauffeur,
-        jn: jnValue.value
+        jn: jnVal
       };
 
       try {
@@ -530,8 +815,9 @@
           throw new Error(result.message || "Opslaan mislukt");
         }
 
-        ensureOptionInSelect(chauffeurSelect, payload.chauffeur);
+        ensureOptionInSelect(chauffeurSelect, gekozenChauffeur, "chauffeurs");
         toggleNewBox(chauffeurSelect, newChauffeurBox, nieuweChauffeurInput);
+        prependRecentRow("Waardering", [jaarVal, gekozenChauffeur, jnVal]);
         setJN("J");
 
         showStatus(
@@ -590,10 +876,13 @@
           throw new Error(result.message || "Opslaan mislukt");
         }
 
-        ensureOptionInSelect(watSelect, payload.wat);
-        ensureOptionInSelect(hoeveelSelect, payload.hoeveel);
+        ensureOptionInSelect(watSelect, gekozenWat, "watLijst");
+        ensureOptionInSelect(hoeveelSelect, gekozenHoeveel, "hoeveelLijst");
         toggleNewBox(watSelect, newWatBox, nieuwWatInput);
         toggleNewBox(hoeveelSelect, newHoeveelBox, nieuwHoeveelInput);
+
+        const nowStamp = getFormattedNow().short;
+        prependRecentRow("Drinken", [nowStamp, gekozenWat, gekozenHoeveel]);
 
         if (typeof result.todayTotalMl === "number") {
           updateProgressUI(result.todayTotalMl, result.dailyLimitMl || DAILY_LIMIT_ML);
