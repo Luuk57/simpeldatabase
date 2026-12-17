@@ -27,22 +27,22 @@
       display: none;
     }
 
-    /* TABLET LAYOUT (>= 768px): 1 tab Drinken, links boven invoer, links onder inname vandaag, rechts digitale teller met kleurwaarschuwingen */
+    /* TABLET LAYOUT (>= 768px) */
     @media (min-width: 768px) {
       .phone-shell {
         display: none;
       }
       .tablet-shell {
         display: grid;
-        max-width: 1020px;
+        max-width: 1060px;
         margin: 0 auto;
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.2fr 0.8fr;
         gap: 16px;
         align-items: start;
       }
     }
 
-    .left-stack {
+    .left-stack, .right-stack {
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -122,7 +122,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     h1, h2 {
       font-size: 1.2rem;
@@ -133,7 +133,7 @@
       background: #0ea5e9;
       color: #082f49;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
@@ -148,8 +148,8 @@
     }
     select, input[type="text"], input[type="number"] {
       width: 100%;
-      padding: 13px 14px;
-      font-size: 1.05rem;
+      padding: 12px 14px;
+      font-size: 1.02rem;
       border-radius: 12px;
       border: 1px solid #475569;
       background: #0f172a;
@@ -189,10 +189,10 @@
       color: #ffffff;
     }
     .submit-btn {
-      margin-top: 18px;
+      margin-top: 16px;
       width: 100%;
-      padding: 15px;
-      font-size: 1.1rem;
+      padding: 14px;
+      font-size: 1.08rem;
       font-weight: 800;
       border: none;
       border-radius: 12px;
@@ -219,10 +219,10 @@
       display: block;
     }
 
-    /* TABLET RECHTER TELLERPANEL MET KLEURWAARSCHUWINGEN (GEEN PROGRESSBALK) */
+    /* DIGITALE TELLER MET KLEURWAARSCHUWINGEN */
     .counter-box {
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       border: 2px solid #22c55e;
       background: rgba(22, 163, 74, 0.14);
       transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -236,15 +236,15 @@
       background: rgba(239, 68, 68, 0.18);
     }
     .counter-label {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #cbd5e1;
     }
     .counter-big {
-      margin-top: 8px;
-      font-size: 2.4rem;
+      margin-top: 6px;
+      font-size: 2.2rem;
       font-weight: 900;
       line-height: 1.1;
       color: #86efac;
@@ -256,16 +256,16 @@
       color: #fca5a5;
     }
     .counter-alert {
-      margin-top: 12px;
-      padding: 10px 12px;
+      margin-top: 10px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       background: rgba(15, 23, 42, 0.55);
       color: #f8fafc;
     }
     .counter-stats {
-      margin-top: 14px;
+      margin-top: 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -274,19 +274,48 @@
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 12px;
-      padding: 12px;
+      padding: 10px 12px;
     }
     .stat-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #94a3b8;
     }
     .stat-val {
-      margin-top: 4px;
-      font-size: 1.2rem;
+      margin-top: 3px;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #f8fafc;
     }
 
+    /* OUDERWETSE ANALOGE WIJZERMETER */
+    .analog-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .analog-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .gauge-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .analog-readout {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    /* INNAME OVERZICHT TABEL + BEWERK / DELETE KNOPPEN */
     .table-wrap {
       overflow-x: auto;
       margin-top: 10px;
@@ -297,18 +326,59 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
     th, td {
-      padding: 10px 12px;
+      padding: 9px 10px;
       text-align: left;
       border-bottom: 1px solid #1e293b;
+      vertical-align: middle;
     }
     th {
       background: #172033;
       color: #93c5fd;
       font-weight: 700;
     }
+    .actions-cell {
+      white-space: nowrap;
+      text-align: right;
+    }
+    .btn-edit, .btn-del, .btn-save-row, .btn-cancel-row {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-edit {
+      background: #0284c7;
+      color: #ffffff;
+      margin-right: 6px;
+    }
+    .btn-del {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .btn-save-row {
+      background: #16a34a;
+      color: #ffffff;
+      margin-right: 6px;
+    }
+    .btn-cancel-row {
+      background: #475569;
+      color: #ffffff;
+    }
+    .inline-edit-input {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #38bdf8;
+      background: #1e293b;
+      color: #f8fafc;
+    }
+
     .status-msg {
       margin-top: 12px;
       padding: 10px 12px;
@@ -406,7 +476,7 @@
     </div>
   </div>
 
-  <!-- TABLET WEERGAVE: 1 TAB DRINKEN, LINKS BOVEN INVOER, LINKS ONDER INNAME VANDAAG, RECHTS DIGITALE TELLER MET KLEURWAARSCHUWINGEN -->
+  <!-- TABLET WEERGAVE -->
   <div class="tablet-shell">
     <div class="left-stack">
       <!-- LINKS BOVEN: INVOER DRINKEN -->
@@ -445,7 +515,7 @@
         <div id="tabletStatus" class="status-msg"></div>
       </div>
 
-      <!-- LINKS ONDER: OVERZICHT INNAME VANDAAG -->
+      <!-- LINKS ONDER: OVERZICHT INNAME VANDAAG MET BEWERK & DELETE -->
       <div class="panel">
         <div class="header">
           <h2>Inname vandaag</h2>
@@ -458,37 +528,65 @@
                 <th>Tijd</th>
                 <th>Wat</th>
                 <th>Hoeveel</th>
+                <th style="text-align:right;">Actie</th>
               </tr>
             </thead>
             <tbody id="todayIntakeBody">
-              <tr><td colspan="3">Nog geen inname vandaag.</td></tr>
+              <tr><td colspan="4">Nog geen inname vandaag.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- RECHTS: DIGITALE TELLER MET KLEURWAARSCHUWINGEN (GEEN PROGRESSBALK) -->
-    <div class="panel">
-      <div class="header">
-        <h2>Daglimiet teller</h2>
-        <span class="badge">Limiet: 1000 ml</span>
-      </div>
-
-      <div id="counterBox" class="counter-box">
-        <div class="counter-label">Totaal vandaag gedronken</div>
-        <div class="counter-big" id="counterBigText">0 / 1000 ml</div>
-        <div class="counter-alert" id="counterAlertText">Groen: ruim binnen de daglimiet van 1 liter.</div>
-      </div>
-
-      <div class="counter-stats">
-        <div class="stat-tile">
-          <div class="stat-title">Nog over vandaag</div>
-          <div class="stat-val" id="counterRemainingVal">1000 ml</div>
+    <!-- RECHTS: DIGITALE TELLER MET KLEURWAARSCHUWINGEN + OUDERWETSE ANALOGE WIJZERMETER -->
+    <div class="right-stack">
+      <div class="panel">
+        <div class="header">
+          <h2>Digitale teller</h2>
+          <span class="badge">Limiet: 1000 ml</span>
         </div>
-        <div class="stat-tile">
-          <div class="stat-title">Percentage verbruikt</div>
-          <div class="stat-val" id="counterPctVal">0%</div>
+
+        <div id="counterBox" class="counter-box">
+          <div class="counter-label">Totaal vandaag gedronken</div>
+          <div class="counter-big" id="counterBigText">0 / 1000 ml</div>
+          <div class="counter-alert" id="counterAlertText">GROEN: Ruim binnen de daglimiet van 1 liter.</div>
+        </div>
+
+        <div class="counter-stats">
+          <div class="stat-tile">
+            <div class="stat-title">Nog over vandaag</div>
+            <div class="stat-val" id="counterRemainingVal">1000 ml</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-title">Percentage verbruikt</div>
+            <div class="stat-val" id="counterPctVal">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="analog-card">
+          <div class="analog-title">Analoge wijzermeter (0 – 1000 ml)</div>
+          <svg id="analogGauge" class="gauge-svg" viewBox="0 0 260 155">
+            <!-- Buitenring wijzerplaat -->
+            <path d="M 25 135 A 105 105 0 0 1 235 135" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+            <!-- Groen segment (0 - 800 ml) -->
+            <path d="M 25 135 A 105 105 0 0 1 199 58" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="butt"/>
+            <!-- Oranje segment (800 - 1000 ml) -->
+            <path d="M 199 58 A 105 105 0 0 1 235 135" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="butt"/>
+            <!-- Schaalstreepjes -->
+            <line x1="130" y1="22" x2="130" y2="34" stroke="#94a3b8" stroke-width="2"/>
+            <text x="20" y="150" fill="#cbd5e1" font-size="11" font-weight="bold">0</text>
+            <text x="116" y="16" fill="#cbd5e1" font-size="11" font-weight="bold">500</text>
+            <text x="216" y="150" fill="#cbd5e1" font-size="11" font-weight="bold">1000</text>
+            <!-- Wijzer (draait om middelpunt 130, 135) -->
+            <g id="gaugeNeedle" transform="rotate(-90 130 135)">
+              <polygon points="126,135 130,38 134,135" fill="#f8fafc"/>
+              <circle cx="130" cy="135" r="9" fill="#0ea5e9" stroke="#f8fafc" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="analog-readout" id="analogReadout">Wijzer: 0 ml</div>
         </div>
       </div>
     </div>
@@ -501,6 +599,7 @@
 
     let phoneActiveTab = "Waardering";
     let todayItemsCache = [];
+    let editingRowNum = null;
 
     // Telefoon elementen
     const phoneTabWaardering = document.getElementById("phoneTabWaardering");
@@ -549,6 +648,16 @@
     const counterAlertText = document.getElementById("counterAlertText");
     const counterRemainingVal = document.getElementById("counterRemainingVal");
     const counterPctVal = document.getElementById("counterPctVal");
+    const gaugeNeedle = document.getElementById("gaugeNeedle");
+    const analogReadout = document.getElementById("analogReadout");
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
 
     function setStatus(el, msg, type) {
       if (!el) return;
@@ -560,6 +669,16 @@
       if (!el) return;
       el.textContent = "";
       el.className = "status-msg";
+    }
+
+    function updateAnalogGauge(totalMl, limitMl) {
+      const limit = limitMl || DAILY_LIMIT_ML;
+      const total = Math.max(0, Number(totalMl) || 0);
+      const ratio = Math.min(1.15, total / limit);
+      // -90 graden is 0 ml (links), +90 graden is 1000 ml (rechts)
+      const angle = -90 + (ratio * 180);
+      gaugeNeedle.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 130 135)");
+      analogReadout.textContent = "Wijzer: " + total + " / " + limit + " ml";
     }
 
     function updateCounterDisplay(totalMl, limitMl) {
@@ -587,6 +706,8 @@
         counterRemainingVal.textContent = remaining + " ml";
         counterAlertText.textContent = "GROEN: Ruim binnen de daglimiet van 1 liter (" + remaining + " ml over).";
       }
+
+      updateAnalogGauge(total, limit);
     }
 
     function renderTodayIntake(items) {
@@ -594,18 +715,111 @@
       todayCountBadge.textContent = todayItemsCache.length + (todayItemsCache.length === 1 ? " keer" : " keer");
 
       if (!todayItemsCache.length) {
-        todayIntakeBody.innerHTML = '<tr><td colspan="3">Nog geen inname vandaag.</td></tr>';
+        todayIntakeBody.innerHTML = '<tr><td colspan="4">Nog geen inname vandaag.</td></tr>';
         return;
       }
 
       todayIntakeBody.innerHTML = todayItemsCache.map(function (it) {
+        const isEditing = editingRowNum === it.row;
+        if (isEditing) {
+          return "<tr>" +
+            "<td>" + escapeHtml(it.tijd) + "</td>" +
+            '<td><input type="text" class="inline-edit-input" id="editWatInput" value="' + escapeHtml(it.wat) + '"></td>' +
+            '<td><input type="number" class="inline-edit-input" id="editHoeveelInput" value="' + escapeHtml(it.hoeveel) + '"></td>' +
+            '<td class="actions-cell">' +
+              '<button type="button" class="btn-save-row" onclick="saveEditedRow(' + it.row + ')">Bewaar</button>' +
+              '<button type="button" class="btn-cancel-row" onclick="cancelEditRow()">Annuleer</button>' +
+            "</td>" +
+          "</tr>";
+        }
+
         return "<tr>" +
-          "<td>" + (it.tijd || "") + "</td>" +
-          "<td>" + (it.wat || "") + "</td>" +
-          "<td>" + (it.hoeveel || 0) + " ml</td>" +
+          "<td>" + escapeHtml(it.tijd) + "</td>" +
+          "<td>" + escapeHtml(it.wat) + "</td>" +
+          "<td>" + escapeHtml(it.hoeveel) + " ml</td>" +
+          '<td class="actions-cell">' +
+            '<button type="button" class="btn-edit" onclick="startEditRow(' + it.row + ')">Bewerk</button>' +
+            '<button type="button" class="btn-del" onclick="deleteRow(' + it.row + ')">Delete</button>' +
+          "</td>" +
         "</tr>";
       }).join("");
     }
+
+    window.startEditRow = function (rowNum) {
+      editingRowNum = rowNum;
+      renderTodayIntake(todayItemsCache);
+    };
+
+    window.cancelEditRow = function () {
+      editingRowNum = null;
+      renderTodayIntake(todayItemsCache);
+    };
+
+    window.saveEditedRow = async function (rowNum) {
+      const watEl = document.getElementById("editWatInput");
+      const hoeveelEl = document.getElementById("editHoeveelInput");
+      const newWat = watEl ? watEl.value.trim() : "";
+      const newHoeveel = hoeveelEl ? hoeveelEl.value.trim() : "";
+
+      if (!newWat || !newHoeveel) {
+        setStatus(tabletStatus, "Vul zowel Wat als Hoeveel in.", "err");
+        return;
+      }
+
+      setStatus(tabletStatus, "Regel wordt bijgewerkt...", "info");
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "UPDATE",
+            tab: "Drinken",
+            row: rowNum,
+            wat: newWat,
+            hoeveel: newHoeveel
+          })
+        });
+        const result = await res.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "Bijwerken mislukt");
+        }
+        editingRowNum = null;
+        ensureOption(phoneWatSelect, newWat);
+        ensureOption(tabletWatSelect, newWat);
+        ensureOption(phoneHoeveelSelect, newHoeveel);
+        ensureOption(tabletHoeveelSelect, newHoeveel);
+        updateCounterDisplay(result.todayTotalMl || 0, result.dailyLimitMl || DAILY_LIMIT_ML);
+        renderTodayIntake(result.todayItems || []);
+        setStatus(tabletStatus, "Inname aangepast op rij " + rowNum + "!", "ok");
+      } catch (err) {
+        setStatus(tabletStatus, "Fout bij bewerken: " + err.message, "err");
+      }
+    };
+
+    window.deleteRow = async function (rowNum) {
+      setStatus(tabletStatus, "Regel wordt verwijderd...", "info");
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "DELETE",
+            tab: "Drinken",
+            row: rowNum
+          })
+        });
+        const result = await res.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "Verwijderen mislukt");
+        }
+        if (editingRowNum === rowNum) editingRowNum = null;
+        updateCounterDisplay(result.todayTotalMl || 0, result.dailyLimitMl || DAILY_LIMIT_ML);
+        renderTodayIntake(result.todayItems || []);
+        setStatus(tabletStatus, "Regel verwijderd uit Drinken!", "ok");
+      } catch (err) {
+        setStatus(tabletStatus, "Fout bij verwijderen: " + err.message, "err");
+      }
+    };
 
     function switchPhoneTab(tabName) {
       phoneActiveTab = tabName;
@@ -702,7 +916,6 @@
       }
     }
 
-    // Telefoon events
     phoneTabWaardering.addEventListener("click", function () { switchPhoneTab("Waardering"); });
     phoneTabDrinken.addEventListener("click", function () { switchPhoneTab("Drinken"); });
     phoneBtnJ.addEventListener("click", function () { setPhoneJN("J"); });
@@ -719,7 +932,6 @@
     });
     phoneRefreshBtn.addEventListener("click", loadData);
 
-    // Tablet events
     tabletWatSelect.addEventListener("change", function () {
       toggleNewBox(tabletWatSelect, tabletNewWatBox, tabletNieuwWatInput);
     });
@@ -728,7 +940,6 @@
     });
     tabletRefreshBtn.addEventListener("click", loadData);
 
-    // Grote groene START knop telefoon
     phoneStartBtn.addEventListener("click", async function () {
       const gekozenChauffeur = phoneChauffeurSelect.value === "__NEW__"
         ? phoneNieuweChauffeurInput.value.trim()
@@ -763,7 +974,6 @@
       }
     });
 
-    // Telefoon Waardering opslaan
     phoneWaarderingForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const chauffeur = phoneChauffeurSelect.value === "__NEW__"
