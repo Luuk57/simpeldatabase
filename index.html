@@ -34,7 +34,7 @@
       }
       .tablet-shell {
         display: grid;
-        max-width: 1060px;
+        max-width: 1080px;
         margin: 0 auto;
         grid-template-columns: 1.2fr 0.8fr;
         gap: 16px;
@@ -76,6 +76,14 @@
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
       cursor: pointer;
     }
+    .big-green-start-btn:active {
+      transform: scale(0.98);
+    }
+    .big-green-start-btn:disabled {
+      background: #475569;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
     .start-meta {
       margin-top: 8px;
       font-size: 0.85rem;
@@ -83,7 +91,17 @@
       text-align: center;
     }
 
-    .tab-bar {
+    .tab-bar-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0f172a;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      margin-bottom: 16px;
+    }
+    .tab-bar-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
@@ -94,8 +112,8 @@
       margin-bottom: 16px;
     }
     .tab-btn {
-      padding: 13px 10px;
-      font-size: 1rem;
+      padding: 12px 8px;
+      font-size: 0.95rem;
       font-weight: 800;
       border: none;
       border-radius: 10px;
@@ -106,16 +124,6 @@
     .tab-btn.active {
       background: #2563eb;
       color: #ffffff;
-    }
-    .single-tab-pill {
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 8px 16px;
-      border-radius: 10px;
-      margin-bottom: 14px;
     }
     .header {
       display: flex;
@@ -287,7 +295,7 @@
       color: #f8fafc;
     }
 
-    /* OUDERWETSE ANALOGE WIJZERMETER */
+    /* OUDERWETSE ANALOGE WIJZERMETER MET 100ML TUSSENSTREEPJES */
     .analog-card {
       background: #0f172a;
       border: 1px solid #334155;
@@ -303,7 +311,7 @@
     }
     .gauge-svg {
       width: 100%;
-      max-width: 280px;
+      max-width: 290px;
       height: auto;
       display: block;
       margin: 0 auto;
@@ -408,12 +416,13 @@
   </style>
 </head>
 <body>
-  <!-- TELEFOON WEERGAVE -->
+  <!-- TELEFOON WEERGAVE: 3 TABS (Waardering, Drinken, Vervoer) + GROTE GROENE START KNOP -->
   <div class="phone-shell">
     <div class="panel">
-      <div class="tab-bar" role="tablist">
+      <div class="tab-bar-3" role="tablist">
         <button type="button" class="tab-btn active" id="phoneTabWaardering">Waardering</button>
         <button type="button" class="tab-btn" id="phoneTabDrinken">Drinken</button>
+        <button type="button" class="tab-btn" id="phoneTabVervoer">Vervoer</button>
       </div>
 
       <div class="phone-start-hero">
@@ -426,6 +435,7 @@
         <div class="badge" id="phoneBadge">Jaar: ----</div>
       </div>
 
+      <!-- TELEFOON TAB 1: WAARDERING -->
       <form id="phoneWaarderingForm" class="tab-panel active">
         <label for="phoneChauffeurSelect">Chauffeur</label>
         <select id="phoneChauffeurSelect">
@@ -447,6 +457,7 @@
         <button type="submit" class="submit-btn" id="phoneSubmitWaardering">Opslaan in Waardering</button>
       </form>
 
+      <!-- TELEFOON TAB 2: DRINKEN -->
       <form id="phoneDrinkenForm" class="tab-panel">
         <label for="phoneWatSelect">Wat (soort drank)</label>
         <select id="phoneWatSelect">
@@ -471,6 +482,27 @@
         <button type="submit" class="submit-btn" id="phoneSubmitDrinken">Opslaan in Drinken</button>
       </form>
 
+      <!-- TELEFOON TAB 3: VERVOER -->
+      <form id="phoneVervoerForm" class="tab-panel">
+        <label for="phoneVervoerSelect">Vervoer</label>
+        <select id="phoneVervoerSelect">
+          <option value="">-- Kies vervoer --</option>
+          <option value="Prive">Prive</option>
+          <option value="Comtax">Comtax</option>
+          <option value="Bluecab">Bluecab</option>
+          <option value="__NEW__">+ Nieuw vervoer toevoegen...</option>
+        </select>
+        <div id="phoneNewVervoerBox" class="new-option-box">
+          <label for="phoneNieuwVervoerInput">Nieuw vervoer</label>
+          <input type="text" id="phoneNieuwVervoerInput" placeholder="Bijv. Taxi of Bus...">
+        </div>
+
+        <label for="phoneWieInput">Wie / Rit info</label>
+        <input type="text" id="phoneWieInput" placeholder="Bijv. Luuk of Jenny">
+
+        <button type="submit" class="submit-btn" id="phoneSubmitVervoer">Opslaan in Vervoer</button>
+      </form>
+
       <button type="button" class="refresh-btn" id="phoneRefreshBtn">Verversen</button>
       <div id="phoneStatus" class="status-msg"></div>
     </div>
@@ -479,37 +511,71 @@
   <!-- TABLET WEERGAVE -->
   <div class="tablet-shell">
     <div class="left-stack">
-      <!-- LINKS BOVEN: INVOER DRINKEN -->
       <div class="panel">
-        <div class="single-tab-pill">Tab: Drinken</div>
-        <div class="header">
-          <h1>Drinken — Invoer</h1>
-          <span class="badge">Datum/Tijd: Auto</span>
+        <div class="tab-bar-2" role="tablist">
+          <button type="button" class="tab-btn active" id="tabletTabDrinken">Drinken</button>
+          <button type="button" class="tab-btn" id="tabletTabVervoer">Vervoer</button>
         </div>
 
-        <form id="tabletDrinkenForm">
-          <label for="tabletWatSelect">Wat (soort drank)</label>
-          <select id="tabletWatSelect" required>
-            <option value="">-- Kies soort drank --</option>
-            <option value="__NEW__">+ Nieuwe drank toevoegen...</option>
-          </select>
-          <div id="tabletNewWatBox" class="new-option-box">
-            <label for="tabletNieuwWatInput">Nieuwe soort drank</label>
-            <input type="text" id="tabletNieuwWatInput" placeholder="Bijv. Water, Koffie, Thee...">
+        <!-- TABLET TAB 1: DRINKEN INVOER -->
+        <div id="tabletDrinkenPanel" class="tab-panel active">
+          <div class="header">
+            <h1>Drinken — Invoer</h1>
+            <span class="badge">Datum/Tijd: Auto</span>
           </div>
 
-          <label for="tabletHoeveelSelect">Hoeveel (ml)</label>
-          <select id="tabletHoeveelSelect" required>
-            <option value="">-- Kies ml --</option>
-            <option value="__NEW__">+ Nieuwe hoeveelheid (ml) toevoegen...</option>
-          </select>
-          <div id="tabletNewHoeveelBox" class="new-option-box">
-            <label for="tabletNieuwHoeveelInput">Nieuwe hoeveelheid (ml)</label>
-            <input type="number" id="tabletNieuwHoeveelInput" inputmode="numeric" placeholder="Bijv. 150 of 200">
+          <form id="tabletDrinkenForm">
+            <label for="tabletWatSelect">Wat (soort drank)</label>
+            <select id="tabletWatSelect" required>
+              <option value="">-- Kies soort drank --</option>
+              <option value="__NEW__">+ Nieuwe drank toevoegen...</option>
+            </select>
+            <div id="tabletNewWatBox" class="new-option-box">
+              <label for="tabletNieuwWatInput">Nieuwe soort drank</label>
+              <input type="text" id="tabletNieuwWatInput" placeholder="Bijv. Water, Koffie, Thee...">
+            </div>
+
+            <label for="tabletHoeveelSelect">Hoeveel (ml)</label>
+            <select id="tabletHoeveelSelect" required>
+              <option value="">-- Kies ml --</option>
+              <option value="__NEW__">+ Nieuwe hoeveelheid (ml) toevoegen...</option>
+            </select>
+            <div id="tabletNewHoeveelBox" class="new-option-box">
+              <label for="tabletNieuwHoeveelInput">Nieuwe hoeveelheid (ml)</label>
+              <input type="number" id="tabletNieuwHoeveelInput" inputmode="numeric" placeholder="Bijv. 150 of 200">
+            </div>
+
+            <button type="submit" class="submit-btn" id="tabletSubmitDrinken">Opslaan op rij 2</button>
+          </form>
+        </div>
+
+        <!-- TABLET TAB 2: VERVOER INVOER -->
+        <div id="tabletVervoerPanel" class="tab-panel">
+          <div class="header">
+            <h1>Vervoer — Invoer</h1>
+            <span class="badge">Datum/Tijd: Auto</span>
           </div>
 
-          <button type="submit" class="submit-btn" id="tabletSubmitDrinken">Opslaan op rij 2</button>
-        </form>
+          <form id="tabletVervoerForm">
+            <label for="tabletVervoerSelect">Vervoer</label>
+            <select id="tabletVervoerSelect" required>
+              <option value="">-- Kies vervoer --</option>
+              <option value="Prive">Prive</option>
+              <option value="Comtax">Comtax</option>
+              <option value="Bluecab">Bluecab</option>
+              <option value="__NEW__">+ Nieuw vervoer toevoegen...</option>
+            </select>
+            <div id="tabletNewVervoerBox" class="new-option-box">
+              <label for="tabletNieuwVervoerInput">Nieuw vervoer</label>
+              <input type="text" id="tabletNieuwVervoerInput" placeholder="Bijv. Taxi of Bus...">
+            </div>
+
+            <label for="tabletWieInput">Wie / Rit info</label>
+            <input type="text" id="tabletWieInput" placeholder="Bijv. Luuk of Jenny">
+
+            <button type="submit" class="submit-btn" id="tabletSubmitVervoer">Opslaan op rij 2</button>
+          </form>
+        </div>
 
         <button type="button" class="refresh-btn" id="tabletRefreshBtn">Verversen uit Google Sheet</button>
         <div id="tabletStatus" class="status-msg"></div>
@@ -539,7 +605,7 @@
       </div>
     </div>
 
-    <!-- RECHTS: DIGITALE TELLER MET KLEURWAARSCHUWINGEN + OUDERWETSE ANALOGE WIJZERMETER -->
+    <!-- RECHTS: DIGITALE TELLER MET KLEURWAARSCHUWINGEN + ANALOGE WIJZERMETER MET 100ML STREEPJES -->
     <div class="right-stack">
       <div class="panel">
         <div class="header">
@@ -567,23 +633,27 @@
 
       <div class="panel">
         <div class="analog-card">
-          <div class="analog-title">Analoge wijzermeter (0 – 1000 ml)</div>
-          <svg id="analogGauge" class="gauge-svg" viewBox="0 0 260 155">
+          <div class="analog-title">Analoge wijzermeter (elke 100 ml streepje)</div>
+          <svg id="analogGauge" class="gauge-svg" viewBox="0 0 280 165">
             <!-- Buitenring wijzerplaat -->
-            <path d="M 25 135 A 105 105 0 0 1 235 135" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
+            <path d="M 30 140 A 110 110 0 0 1 250 140" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
             <!-- Groen segment (0 - 800 ml) -->
-            <path d="M 25 135 A 105 105 0 0 1 199 58" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="butt"/>
+            <path d="M 30 140 A 110 110 0 0 1 212 59" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="butt"/>
             <!-- Oranje segment (800 - 1000 ml) -->
-            <path d="M 199 58 A 105 105 0 0 1 235 135" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="butt"/>
-            <!-- Schaalstreepjes -->
-            <line x1="130" y1="22" x2="130" y2="34" stroke="#94a3b8" stroke-width="2"/>
-            <text x="20" y="150" fill="#cbd5e1" font-size="11" font-weight="bold">0</text>
-            <text x="116" y="16" fill="#cbd5e1" font-size="11" font-weight="bold">500</text>
-            <text x="216" y="150" fill="#cbd5e1" font-size="11" font-weight="bold">1000</text>
-            <!-- Wijzer (draait om middelpunt 130, 135) -->
-            <g id="gaugeNeedle" transform="rotate(-90 130 135)">
-              <polygon points="126,135 130,38 134,135" fill="#f8fafc"/>
-              <circle cx="130" cy="135" r="9" fill="#0ea5e9" stroke="#f8fafc" stroke-width="2"/>
+            <path d="M 212 59 A 110 110 0 0 1 250 140" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="butt"/>
+
+            <!-- Automatisch gegenereerde 100ml streepjes (0 t/m 1000 ml) -->
+            <g id="gaugeTicks"></g>
+
+            <!-- Labels 0, 500, 1000 -->
+            <text x="20" y="158" fill="#cbd5e1" font-size="11" font-weight="bold">0</text>
+            <text x="126" y="16" fill="#cbd5e1" font-size="11" font-weight="bold">500</text>
+            <text x="234" y="158" fill="#cbd5e1" font-size="11" font-weight="bold">1000</text>
+
+            <!-- Wijzer (draait om middelpunt 140, 140) -->
+            <g id="gaugeNeedle" transform="rotate(-90 140 140)">
+              <polygon points="136,140 140,36 144,140" fill="#f8fafc"/>
+              <circle cx="140" cy="140" r="9" fill="#0ea5e9" stroke="#f8fafc" stroke-width="2"/>
             </g>
           </svg>
           <div class="analog-readout" id="analogReadout">Wijzer: 0 ml</div>
@@ -604,8 +674,10 @@
     // Telefoon elementen
     const phoneTabWaardering = document.getElementById("phoneTabWaardering");
     const phoneTabDrinken = document.getElementById("phoneTabDrinken");
+    const phoneTabVervoer = document.getElementById("phoneTabVervoer");
     const phoneWaarderingForm = document.getElementById("phoneWaarderingForm");
     const phoneDrinkenForm = document.getElementById("phoneDrinkenForm");
+    const phoneVervoerForm = document.getElementById("phoneVervoerForm");
     const phoneTitle = document.getElementById("phoneTitle");
     const phoneBadge = document.getElementById("phoneBadge");
     const phoneStartBtn = document.getElementById("phoneStartBtn");
@@ -626,10 +698,22 @@
     const phoneNewHoeveelBox = document.getElementById("phoneNewHoeveelBox");
     const phoneNieuwHoeveelInput = document.getElementById("phoneNieuwHoeveelInput");
     const phoneSubmitDrinken = document.getElementById("phoneSubmitDrinken");
+
+    const phoneVervoerSelect = document.getElementById("phoneVervoerSelect");
+    const phoneNewVervoerBox = document.getElementById("phoneNewVervoerBox");
+    const phoneNieuwVervoerInput = document.getElementById("phoneNieuwVervoerInput");
+    const phoneWieInput = document.getElementById("phoneWieInput");
+    const phoneSubmitVervoer = document.getElementById("phoneSubmitVervoer");
+
     const phoneRefreshBtn = document.getElementById("phoneRefreshBtn");
     const phoneStatus = document.getElementById("phoneStatus");
 
     // Tablet elementen
+    const tabletTabDrinken = document.getElementById("tabletTabDrinken");
+    const tabletTabVervoer = document.getElementById("tabletTabVervoer");
+    const tabletDrinkenPanel = document.getElementById("tabletDrinkenPanel");
+    const tabletVervoerPanel = document.getElementById("tabletVervoerPanel");
+
     const tabletDrinkenForm = document.getElementById("tabletDrinkenForm");
     const tabletWatSelect = document.getElementById("tabletWatSelect");
     const tabletNewWatBox = document.getElementById("tabletNewWatBox");
@@ -638,6 +722,14 @@
     const tabletNewHoeveelBox = document.getElementById("tabletNewHoeveelBox");
     const tabletNieuwHoeveelInput = document.getElementById("tabletNieuwHoeveelInput");
     const tabletSubmitDrinken = document.getElementById("tabletSubmitDrinken");
+
+    const tabletVervoerForm = document.getElementById("tabletVervoerForm");
+    const tabletVervoerSelect = document.getElementById("tabletVervoerSelect");
+    const tabletNewVervoerBox = document.getElementById("tabletNewVervoerBox");
+    const tabletNieuwVervoerInput = document.getElementById("tabletNieuwVervoerInput");
+    const tabletWieInput = document.getElementById("tabletWieInput");
+    const tabletSubmitVervoer = document.getElementById("tabletSubmitVervoer");
+
     const tabletRefreshBtn = document.getElementById("tabletRefreshBtn");
     const tabletStatus = document.getElementById("tabletStatus");
 
@@ -648,8 +740,36 @@
     const counterAlertText = document.getElementById("counterAlertText");
     const counterRemainingVal = document.getElementById("counterRemainingVal");
     const counterPctVal = document.getElementById("counterPctVal");
+    const gaugeTicks = document.getElementById("gaugeTicks");
     const gaugeNeedle = document.getElementById("gaugeNeedle");
     const analogReadout = document.getElementById("analogReadout");
+
+    // Teken 100 ml streepjes (0 t/m 1000 ml -> 11 streepjes) op de wijzerplaat
+    function drawGaugeTicks() {
+      const cx = 140;
+      const cy = 140;
+      const rInner = 93;
+      const rOuter = 104;
+      let svgContent = "";
+
+      for (let ml = 0; ml <= 1000; ml += 100) {
+        const angleDeg = -90 + ((ml / 1000) * 180);
+        const rad = (angleDeg * Math.PI) / 180;
+        const isMajor = (ml === 0 || ml === 500 || ml === 1000);
+        const startR = isMajor ? 89 : rInner;
+
+        const x1 = cx + startR * Math.sin(rad);
+        const y1 = cy - startR * Math.cos(rad);
+        const x2 = cx + rOuter * Math.sin(rad);
+        const y2 = cy - rOuter * Math.cos(rad);
+
+        svgContent += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) +
+                      '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+                      '" stroke="' + (isMajor ? "#f8fafc" : "#94a3b8") +
+                      '" stroke-width="' + (isMajor ? "2.5" : "1.5") + '" />';
+      }
+      gaugeTicks.innerHTML = svgContent;
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -675,9 +795,8 @@
       const limit = limitMl || DAILY_LIMIT_ML;
       const total = Math.max(0, Number(totalMl) || 0);
       const ratio = Math.min(1.15, total / limit);
-      // -90 graden is 0 ml (links), +90 graden is 1000 ml (rechts)
       const angle = -90 + (ratio * 180);
-      gaugeNeedle.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 130 135)");
+      gaugeNeedle.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 140 140)");
       analogReadout.textContent = "Wijzer: " + total + " / " + limit + " ml";
     }
 
@@ -823,14 +942,30 @@
 
     function switchPhoneTab(tabName) {
       phoneActiveTab = tabName;
-      const isDrinken = tabName === "Drinken";
-      phoneTabWaardering.classList.toggle("active", !isDrinken);
-      phoneTabDrinken.classList.toggle("active", isDrinken);
-      phoneWaarderingForm.classList.toggle("active", !isDrinken);
-      phoneDrinkenForm.classList.toggle("active", isDrinken);
+      phoneTabWaardering.classList.toggle("active", tabName === "Waardering");
+      phoneTabDrinken.classList.toggle("active", tabName === "Drinken");
+      phoneTabVervoer.classList.toggle("active", tabName === "Vervoer");
+
+      phoneWaarderingForm.classList.toggle("active", tabName === "Waardering");
+      phoneDrinkenForm.classList.toggle("active", tabName === "Drinken");
+      phoneVervoerForm.classList.toggle("active", tabName === "Vervoer");
+
       phoneTitle.textContent = tabName;
-      phoneBadge.textContent = isDrinken ? "Datum/Tijd: Auto" : "Jaar: " + currentYear;
+      if (tabName === "Waardering") {
+        phoneBadge.textContent = "Jaar: " + currentYear;
+      } else {
+        phoneBadge.textContent = "Datum/Tijd: Auto";
+      }
       clearStatus(phoneStatus);
+    }
+
+    function switchTabletTab(tabName) {
+      const isDrinken = tabName === "Drinken";
+      tabletTabDrinken.classList.toggle("active", isDrinken);
+      tabletTabVervoer.classList.toggle("active", !isDrinken);
+      tabletDrinkenPanel.classList.toggle("active", isDrinken);
+      tabletVervoerPanel.classList.toggle("active", !isDrinken);
+      clearStatus(tabletStatus);
     }
 
     function setPhoneJN(val) {
@@ -886,14 +1021,20 @@
       populateSelect(phoneChauffeurSelect, "-- Kies chauffeur --", "+ Nieuwe chauffeur toevoegen...", data.chauffeurs || []);
       populateSelect(phoneWatSelect, "-- Kies soort drank --", "+ Nieuwe drank toevoegen...", data.watLijst || []);
       populateSelect(phoneHoeveelSelect, "-- Kies ml --", "+ Nieuwe hoeveelheid (ml) toevoegen...", data.hoeveelLijst || []);
+      populateSelect(phoneVervoerSelect, "-- Kies vervoer --", "+ Nieuw vervoer toevoegen...", data.vervoerLijst || ["Prive", "Comtax", "Bluecab"]);
+
       populateSelect(tabletWatSelect, "-- Kies soort drank --", "+ Nieuwe drank toevoegen...", data.watLijst || []);
       populateSelect(tabletHoeveelSelect, "-- Kies ml --", "+ Nieuwe hoeveelheid (ml) toevoegen...", data.hoeveelLijst || []);
+      populateSelect(tabletVervoerSelect, "-- Kies vervoer --", "+ Nieuw vervoer toevoegen...", data.vervoerLijst || ["Prive", "Comtax", "Bluecab"]);
 
       toggleNewBox(phoneChauffeurSelect, phoneNewChauffeurBox, phoneNieuweChauffeurInput);
       toggleNewBox(phoneWatSelect, phoneNewWatBox, phoneNieuwWatInput);
       toggleNewBox(phoneHoeveelSelect, phoneNewHoeveelBox, phoneNieuwHoeveelInput);
+      toggleNewBox(phoneVervoerSelect, phoneNewVervoerBox, phoneNieuwVervoerInput);
+
       toggleNewBox(tabletWatSelect, tabletNewWatBox, tabletNieuwWatInput);
       toggleNewBox(tabletHoeveelSelect, tabletNewHoeveelBox, tabletNieuwHoeveelInput);
+      toggleNewBox(tabletVervoerSelect, tabletNewVervoerBox, tabletNieuwVervoerInput);
     }
 
     async function loadData() {
@@ -916,8 +1057,14 @@
       }
     }
 
+    // Tab switches
     phoneTabWaardering.addEventListener("click", function () { switchPhoneTab("Waardering"); });
     phoneTabDrinken.addEventListener("click", function () { switchPhoneTab("Drinken"); });
+    phoneTabVervoer.addEventListener("click", function () { switchPhoneTab("Vervoer"); });
+
+    tabletTabDrinken.addEventListener("click", function () { switchTabletTab("Drinken"); });
+    tabletTabVervoer.addEventListener("click", function () { switchTabletTab("Vervoer"); });
+
     phoneBtnJ.addEventListener("click", function () { setPhoneJN("J"); });
     phoneBtnN.addEventListener("click", function () { setPhoneJN("N"); });
 
@@ -930,7 +1077,9 @@
     phoneHoeveelSelect.addEventListener("change", function () {
       toggleNewBox(phoneHoeveelSelect, phoneNewHoeveelBox, phoneNieuwHoeveelInput);
     });
-    phoneRefreshBtn.addEventListener("click", loadData);
+    phoneVervoerSelect.addEventListener("change", function () {
+      toggleNewBox(phoneVervoerSelect, phoneNewVervoerBox, phoneNieuwVervoerInput);
+    });
 
     tabletWatSelect.addEventListener("change", function () {
       toggleNewBox(tabletWatSelect, tabletNewWatBox, tabletNieuwWatInput);
@@ -938,12 +1087,24 @@
     tabletHoeveelSelect.addEventListener("change", function () {
       toggleNewBox(tabletHoeveelSelect, tabletNewHoeveelBox, tabletNieuwHoeveelInput);
     });
+    tabletVervoerSelect.addEventListener("change", function () {
+      toggleNewBox(tabletVervoerSelect, tabletNewVervoerBox, tabletNieuwVervoerInput);
+    });
+
+    phoneRefreshBtn.addEventListener("click", loadData);
     tabletRefreshBtn.addEventListener("click", loadData);
 
+    // Grote groene START knop telefoon
     phoneStartBtn.addEventListener("click", async function () {
       const gekozenChauffeur = phoneChauffeurSelect.value === "__NEW__"
         ? phoneNieuweChauffeurInput.value.trim()
         : phoneChauffeurSelect.value.trim();
+
+      const gekozenVervoer = phoneVervoerSelect.value === "__NEW__"
+        ? phoneNieuwVervoerInput.value.trim()
+        : phoneVervoerSelect.value.trim();
+
+      const startTargetTab = phoneActiveTab === "Vervoer" ? "Vervoer" : "Vervoer";
 
       phoneStartBtn.disabled = true;
       phoneStartBtn.textContent = "STARTEN...";
@@ -955,8 +1116,9 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "START",
-            tab: phoneActiveTab,
+            tab: startTargetTab,
             label: "START",
+            vervoer: gekozenVervoer,
             chauffeur: gekozenChauffeur
           })
         });
@@ -965,7 +1127,7 @@
           throw new Error(result.message || "START mislukt");
         }
         phoneStartMeta.textContent = "Laatste START: " + (result.datumTijd || "Nu");
-        setStatus(phoneStatus, "START opgeslagen op rij 2!", "ok");
+        setStatus(phoneStatus, "START opgeslagen op rij 2 in " + startTargetTab + "!", "ok");
       } catch (err) {
         setStatus(phoneStatus, "Fout bij START: " + err.message, "err");
       } finally {
@@ -974,6 +1136,7 @@
       }
     });
 
+    // Telefoon Waardering opslaan
     phoneWaarderingForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const chauffeur = phoneChauffeurSelect.value === "__NEW__"
@@ -1075,6 +1238,50 @@
       }
     }
 
+    async function handleVervoerSubmit(vervoerEl, newVervoerEl, wieEl, btnEl, statusEl) {
+      const vervoer = vervoerEl.value === "__NEW__" ? newVervoerEl.value.trim() : vervoerEl.value.trim();
+      const wie = wieEl.value.trim();
+
+      if (!vervoer) {
+        setStatus(statusEl, "Kies of vul in 'Vervoer'.", "err");
+        return;
+      }
+
+      btnEl.disabled = true;
+      const origText = btnEl.textContent;
+      btnEl.textContent = "Opslaan...";
+      setStatus(statusEl, "Bezig met opslaan...", "info");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            tab: "Vervoer",
+            vervoer: vervoer,
+            wie: wie
+          })
+        });
+        const result = await res.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "Opslaan mislukt");
+        }
+
+        ensureOption(phoneVervoerSelect, vervoer);
+        ensureOption(tabletVervoerSelect, vervoer);
+        toggleNewBox(phoneVervoerSelect, phoneNewVervoerBox, phoneNieuwVervoerInput);
+        toggleNewBox(tabletVervoerSelect, tabletNewVervoerBox, tabletNieuwVervoerInput);
+        wieEl.value = "";
+
+        setStatus(statusEl, "Opgeslagen op rij 2 in Vervoer!", "ok");
+      } catch (err) {
+        setStatus(statusEl, "Fout: " + err.message, "err");
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+    }
+
     phoneDrinkenForm.addEventListener("submit", function (e) {
       e.preventDefault();
       handleDrinkenSubmit(
@@ -1093,9 +1300,27 @@
       );
     });
 
+    phoneVervoerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      handleVervoerSubmit(
+        phoneVervoerSelect, phoneNieuwVervoerInput,
+        phoneWieInput, phoneSubmitVervoer, phoneStatus
+      );
+    });
+
+    tabletVervoerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      handleVervoerSubmit(
+        tabletVervoerSelect, tabletNieuwVervoerInput,
+        tabletWieInput, tabletSubmitVervoer, tabletStatus
+      );
+    });
+
+    drawGaugeTicks();
     setPhoneJN("J");
     updateCounterDisplay(0, DAILY_LIMIT_ML);
     switchPhoneTab("Waardering");
+    switchTabletTab("Drinken");
     loadData();
   </script>
 </body>
