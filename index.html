@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Waardering Invoer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 14px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0;
+      color: #f8fafc;
+    }
+    .year-badge {
+      background: #0ea5e9;
+      color: #082f49;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 10px;
+    }
+    .new-chauffeur-box {
+      margin-top: 10px;
+      display: none;
+    }
+    .new-chauffeur-box.active {
+      display: block;
+    }
+    .jn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .jn-btn {
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .jn-btn.selected-j {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+    .jn-btn.selected-n {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .submit-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+    .submit-btn:disabled {
+      background: #475569;
+      cursor: not-allowed;
+    }
+    .refresh-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+    }
+    #status.show {
+      display: block;
+    }
+    .ok {
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid #22c55e;
+      color: #86efac;
+    }
+    .err {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+    .info {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Invoer</h1>
+      <div class="year-badge" id="yearBadge">Jaar: ----</div>
+    </div>
+
+    <form id="entryForm">
+      <div class="row-2">
+        <div>
+          <label for="tabSelect">Tabblad</label>
+          <select id="tabSelect">
+            <option value="Waardering" selected>Waardering</option>
+          </select>
+        </div>
+        <div>
+          <label for="jaarInput">Jaar</label>
+          <input type="number" id="jaarInput" required>
+        </div>
+      </div>
+
+      <label for="chauffeurSelect">Chauffeur</label>
+      <select id="chauffeurSelect" required>
+        <option value="">-- Kies chauffeur --</option>
+        <option value="__NEW__">+ Nieuwe chauffeur toevoegen...</option>
+      </select>
+
+      <div id="newChauffeurBox" class="new-chauffeur-box">
+        <label for="nieuweChauffeurInput">Nieuwe chauffeur naam</label>
+        <input type="text" id="nieuweChauffeurInput" placeholder="Typ naam en sla op...">
+      </div>
+
+      <label>J / N</label>
+      <div class="jn-group">
+        <button type="button" class="jn-btn" id="btnJ" data-val="J">J</button>
+        <button type="button" class="jn-btn" id="btnN" data-val="N">N</button>
+      </div>
+      <input type="hidden" id="jnValue" value="J">
+
+      <button type="submit" class="submit-btn" id="submitBtn">Opslaan</button>
+      <button type="button" class="refresh-btn" id="refreshBtn">Dropdowns verversen</button>
+
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "PLAK_HIER_JOUW_SCRIPT_URL";
+
+    const currentYear = new Date().getFullYear();
+    const yearBadge = document.getElementById("yearBadge");
+    const jaarInput = document.getElementById("jaarInput");
+    const tabSelect = document.getElementById("tabSelect");
+    const chauffeurSelect = document.getElementById("chauffeurSelect");
+    const newChauffeurBox = document.getElementById("newChauffeurBox");
+    const nieuweChauffeurInput = document.getElementById("nieuweChauffeurInput");
+    const btnJ = document.getElementById("btnJ");
+    const btnN = document.getElementById("btnN");
+    const jnValue = document.getElementById("jnValue");
+    const submitBtn = document.getElementById("submitBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const statusBox = document.getElementById("status");
+    const form = document.getElementById("entryForm");
+
+    function setYear(yr) {
+      jaarInput.value = yr;
+      yearBadge.textContent = "Jaar: " + yr;
+    }
+
+    function setJN(val) {
+      jnValue.value = val;
+      btnJ.classList.remove("selected-j");
+      btnN.classList.remove("selected-n");
+      if (val === "J") {
+        btnJ.classList.add("selected-j");
+      } else if (val === "N") {
+        btnN.classList.add("selected-n");
+      }
+    }
+
+    function showStatus(msg, type) {
+      statusBox.textContent = msg;
+      statusBox.className = "show " + type;
+    }
+
+    function toggleNewChauffeur() {
+      if (chauffeurSelect.value === "__NEW__") {
+        newChauffeurBox.classList.add("active");
+        nieuweChauffeurInput.required = true;
+        nieuweChauffeurInput.focus();
+      } else {
+        newChauffeurBox.classList.remove("active");
+        nieuweChauffeurInput.required = false;
+        nieuweChauffeurInput.value = "";
+      }
+    }
+
+    function populateChauffeurs(list, selectValue) {
+      const currentVal = selectValue || chauffeurSelect.value;
+      chauffeurSelect.innerHTML = '<option value="">-- Kies chauffeur --</option>';
+
+      (list || []).forEach(function (name) {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        chauffeurSelect.appendChild(opt);
+      });
+
+      const addOpt = document.createElement("option");
+      addOpt.value = "__NEW__";
+      addOpt.textContent = "+ Nieuwe chauffeur toevoegen...";
+      chauffeurSelect.appendChild(addOpt);
+
+      if (currentVal && Array.from(chauffeurSelect.options).some(o => o.value === currentVal)) {
+        chauffeurSelect.value = currentVal;
+      }
+      toggleNewChauffeur();
+    }
+
+    function populateTabs(tabs) {
+      if (!tabs || !tabs.length) return;
+      const prev = tabSelect.value || "Waardering";
+      tabSelect.innerHTML = "";
+      tabs.forEach(function (t) {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        tabSelect.appendChild(opt);
+      });
+      if (tabs.indexOf(prev) !== -1) {
+        tabSelect.value = prev;
+      } else if (tabs.indexOf("Waardering") !== -1) {
+        tabSelect.value = "Waardering";
+      }
+    }
+
+    async function loadInitialData() {
+      if (!SCRIPT_URL || SCRIPT_URL.indexOf("PLAK_HIER") === 0) {
+        showStatus("Vul eerst jouw SCRIPT_URL in bij index.html.", "err");
+        return;
+      }
+      showStatus("Laden uit Google Sheet...", "info");
+      try {
+        const res = await fetch(SCRIPT_URL, { method: "GET" });
+        const data = await res.json();
+        if (data.status === "success") {
+          populateChauffeurs(data.chauffeurs || []);
+          populateTabs(data.tabs || ["Waardering"]);
+          statusBox.className = "";
+        } else {
+          throw new Error(data.message || "Fout bij ophalen");
+        }
+      } catch (err) {
+        showStatus("Kan dropdowns niet laden: " + err.message, "err");
+      }
+    }
+
+    btnJ.addEventListener("click", function () { setJN("J"); });
+    btnN.addEventListener("click", function () { setJN("N"); });
+    jaarInput.addEventListener("input", function () {
+      yearBadge.textContent = "Jaar: " + (jaarInput.value || currentYear);
+    });
+    chauffeurSelect.addEventListener("change", toggleNewChauffeur);
+    refreshBtn.addEventListener("click", loadInitialData);
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      var gekozenChauffeur = chauffeurSelect.value === "__NEW__"
+        ? nieuweChauffeurInput.value.trim()
+        : chauffeurSelect.value.trim();
+
+      if (!gekozenChauffeur) {
+        showStatus("Kies of vul een chauffeur in.", "err");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Opslaan...";
+      showStatus("Bezig met opslaan...", "info");
+
+      const payload = {
+        tab: tabSelect.value || "Waardering",
+        jaar: Number(jaarInput.value) || currentYear,
+        chauffeur: gekozenChauffeur,
+        jn: jnValue.value
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await res.json();
+        if (result.status !== "success") {
+          throw new Error(result.message || "Opslaan mislukt");
+        }
+
+        // Direct lokaal aan de dropdown toevoegen als nieuw
+        const exists = Array.from(chauffeurSelect.options).some(
+          o => o.value && o.value !== "__NEW__" && o.value.toLowerCase() === gekozenChauffeur.toLowerCase()
+        );
+        if (!exists) {
+          const newOpt = document.createElement("option");
+          newOpt.value = gekozenChauffeur;
+          newOpt.textContent = gekozenChauffeur;
+          const addOpt = chauffeurSelect.querySelector('option[value="__NEW__"]');
+          chauffeurSelect.insertBefore(newOpt, addOpt);
+        }
+
+        chauffeurSelect.value = gekozenChauffeur;
+        toggleNewChauffeur();
+        setJN("J");
+
+        showStatus(
+          result.addedNewChauffeur
+            ? "Opgeslagen + nieuwe chauffeur toegevoegd aan blad Dropdown!"
+            : "Opgeslagen in " + payload.tab + "!",
+          "ok"
+        );
+      } catch (err) {
+        showStatus("Fout bij opslaan: " + err.message, "err");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Opslaan";
+      }
+    });
+
+    setYear(currentYear);
+    setJN("J");
+    loadInitialData();
+  </script>
+</body>
+</html>
