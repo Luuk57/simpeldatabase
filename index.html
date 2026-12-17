@@ -213,7 +213,7 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "PLAK_HIER_JOUW_SCRIPT_URL";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzlFnPj9iRg2xSaXNowHQHQy1cCqed0M2h__xZb0j28RrI8ECqtgbcuNoyC5bpTyuk/exec";
 
     const currentYear = new Date().getFullYear();
     const yearBadge = document.getElementById("yearBadge");
@@ -366,7 +366,6 @@
           throw new Error(result.message || "Opslaan mislukt");
         }
 
-        // Direct lokaal aan de dropdown toevoegen als nieuw
         const exists = Array.from(chauffeurSelect.options).some(
           o => o.value && o.value !== "__NEW__" && o.value.toLowerCase() === gekozenChauffeur.toLowerCase()
         );
